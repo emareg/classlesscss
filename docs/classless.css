@@ -217,6 +217,10 @@ body>nav, header nav {
 	backdrop-filter: blur(12px);
 	border-bottom: var(--border);
 }
+html { container-type: scroll-state; }  /* nav returns on scroll up (Chromium) */
+@container scroll-state(scrolled: top) { body>nav, header nav {
+	position: fixed; left: 0; right: 0; width: auto; padding: 0 max(0px, (100% - var(--width)) / 2); animation: fade-in .2s;
+} }
 nav ul { list-style-type: none; }
 nav ul:first-child { margin: 0; padding: 0; overflow: visible; }
 nav ul:first-child > li {

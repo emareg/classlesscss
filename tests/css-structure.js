@@ -41,7 +41,7 @@ for (const [file, spec] of Object.entries(expected)) {
     const code = text.replace(/\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'/g, '');
     if (code.split('{').length !== code.split('}').length || text.split('/*').length !== text.split('*/').length)
       errors.push(`${file}: block "${name}" is not self-contained (unbalanced braces or comments)`);
-    else parse(text, { onParseError: (e) => errors.push(`${file}: block "${name}": ${e.message}`) });
+    else parse(text, { parseAtrulePrelude: false, onParseError: (e) => errors.push(`${file}: block "${name}": ${e.message}`) });
   }
 
   // numbered table of contents must match the section headers
