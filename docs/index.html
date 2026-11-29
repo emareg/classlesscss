@@ -87,6 +87,7 @@
         <option value="light">Light</option>
         <option value="dark">Dark</option>
         <option value="sepia">Sepia</option>
+        <option value="nemesis">Nemesis</option>
         <option value="milligram">Milligram</option>
         <option value="pure">Pure</option>
         <option value="sakura">Sakura</option>
@@ -954,6 +955,7 @@
       <option value="light">Light</option>
       <option value="dark">Dark</option>
       <option value="sepia">Sepia</option>
+      <option value="nemesis">Nemesis</option>
       <option value="milligram">Milligram</option>
       <option value="pure">Pure</option>
       <option value="sakura">Sakura</option>
@@ -1074,6 +1076,23 @@ class SomeClass:
   function switchTheme(el) { document.documentElement.setAttribute('data-theme', el.value) }
 
   function switchCSS(cssid, el){ document.getElementById(cssid).href = el.value; }
+
+  // Highlight hidden interactions (tooltips, abbreviations, citations) while scrolling:
+  // appears when scrolling starts, stays .5s after it stops, then fades out in .2s.
+  (function () {
+    let timer;
+    function highlight(on) {
+      document.querySelectorAll('[data-tooltip], abbr[title], article p > cite').forEach(el => Object.assign(el.style, {
+        transition: 'background-color .2s', backgroundClip: 'padding-box', borderRadius: '3px',
+        backgroundColor: on ? 'color-mix(in srgb, var(--clink) 15%, transparent)' : ''
+      }));
+    }
+    addEventListener('scroll', () => {
+      if (!timer) highlight(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => { timer = null; highlight(false); }, 500);
+    }, { passive: true });
+  })();
 
   function addFontSize(addPx){
     html = document.querySelector('html');

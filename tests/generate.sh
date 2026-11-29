@@ -18,7 +18,7 @@ shell_head='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta nam
 shell_tail='</article></main></body></html>'
 
 gen_pandoc() { # default standalone template, as most people use it
-  pandoc "$SRC/content.md" -s --toc --mathml --css "$CSS" \
+  pandoc "$SRC/content.md" -s --toc --mathml --css "$CSS" --css "../../addons/pandoc.css" \
     --metadata title="Classless Test Page" --metadata author="Pandoc" -o "$OUT/pandoc.html"
 }
 
@@ -44,7 +44,7 @@ gen_eleventy() { # markdown-it renderer
 gen_jekyll() { # kramdown renderer + Rouge highlighter
   local d=$TMP/jekyll
   mkdir -p "$d/_layouts"
-  echo "$shell_head{{ content }}$shell_tail" > "$d/_layouts/page.html"
+  echo "${shell_head/<\/head>/<link rel=\"stylesheet\" href=\"..\/..\/addons\/jekyll.css\"><\/head>}{{ content }}$shell_tail" > "$d/_layouts/page.html"
   { printf -- '---\nlayout: page\n---\n'; cat "$SRC/content.md"; } > "$d/index.md"
   docker run --rm -v "$d:/site" -w /site ruby:3.3 bash -c \
     "gem install -q --no-document jekyll:4.4.1 >/dev/null && jekyll build -q && chown -R $(id -u):$(id -g) /site"
@@ -54,9 +54,9 @@ gen_jekyll() { # kramdown renderer + Rouge highlighter
 gen_mkdocs() { # Python-Markdown; theme reduced to the bare content
   local d=$TMP/mkdocs
   mkdir -p "$d/docs" "$d/theme"
-  printf 'site_name: Classless Test Page\ntheme:\n  name: null\n  custom_dir: theme\nmarkdown_extensions: [tables, fenced_code, footnotes, def_list, admonition, toc]\n' > "$d/mkdocs.yml"
+  printf 'site_name: Classless Test Page\ntheme:\n  name: null\n  custom_dir: theme\nmarkdown_extensions: [tables, fenced_code, footnotes, def_list, admonition, {toc: {permalink: true}}]\n' > "$d/mkdocs.yml"
   { cat "$SRC/content.md"; printf '\n!!! note "Note"\n    An admonition.\n'; } > "$d/docs/index.md"
-  echo "$shell_head{{ page.content }}$shell_tail" > "$d/theme/main.html"
+  echo "${shell_head/<\/head>/<link rel=\"stylesheet\" href=\"..\/..\/addons\/mkdocs.css\"><\/head>}{{ page.content }}$shell_tail" > "$d/theme/main.html"
   uvx --from mkdocs==1.6.1 mkdocs build -q -f "$d/mkdocs.yml"
   cp "$d/site/index.html" "$OUT/mkdocs.html"
 }
