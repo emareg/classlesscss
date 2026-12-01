@@ -59,9 +59,10 @@
     ²: we also offer a pre-made tiny version (80 lines) with only the base styles.</p>
 
     <h2>Getting Started</h2>
-    <p>For testing, you can simply insert the following line into your HTML file. For production, please host the classless.css file yourself.</p>
-    
-    <pre><code>&lt;link rel="stylesheet" href="<a href="https://classless.de/classless.css">https://classless.de/classless.css</a>"&gt;</code></pre>
+    <p>Insert the following line into your HTML file. It loads a fixed version from the <a href="https://cdnjs.com/libraries/classlesscss">cdnjs</a> CDN with the <code>integrity</code> hash and the browser rejects the file in case it was changed.</p>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/classlesscss/1.2/classless.css"
+  integrity="sha512-w5rf9oXOZIMy3RSDgFlmyY6m1zPdjKnHucJkU7zN0D7fFWtuQj0KkNqGwTpJn6fYGpa5H+/jk/K4Xj9SMAYUcw==" crossorigin="anonymous" referrerpolicy="no-referrer"&gt;</code></pre>
+    <p>For quick tests, <code>https://classless.de/classless.css</code> always serves the latest version. In both cases, CDN and GitHub sees your visitors' IP addresses. If you want to avoid that, host the file yourself:</p>
     <a href="classless.css" download="classless.css">Download Full CSS</a>
 
     <h5>Tiny Version</h5>
@@ -71,7 +72,8 @@
           <option value="classless-tiny.css">Tiny</option>
       </select>
     </p>   
-    <pre><code>&lt;link rel="stylesheet" href="https://classless.de/classless-tiny.css"&gt;</code></pre>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/classlesscss/1.2/classless-tiny.css"
+  integrity="sha512-VB4tQXl2RSyMf200lpJh6PJwPBfrYhyOm1EUyFgirXJ+TrFZqnagKSR+zEr+CqQKRe2eOzByI2euDtf/q/ziQQ==" crossorigin="anonymous" referrerpolicy="no-referrer"&gt;</code></pre>
     <a href="classless-tiny.css" download="classless-tiny.css">Download Tiny CSS</a>
 
     <h5>Look at this Code</h5>
@@ -84,8 +86,7 @@
     
     <p>Switch theme now:
       <select id="theme" onchange="switchTheme(this)">
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
+        <option value="">Classless</option>
         <option value="sepia">Sepia</option>
         <option value="nemesis">Nemesis</option>
         <option value="milligram">Milligram</option>
@@ -94,7 +95,6 @@
         <option value="skeleton">Skeleton</option>
         <option value="bootstrap">Bootstrap</option>
         <option value="medium">Medium</option>
-        <option value="tufte">Tufte</option>
       </select>
     </p>
 
@@ -180,7 +180,7 @@
           <td>MIT</td>
         </tr>
         <tr><td>Classless Tiny</td>
-          <td>91</td><td>2.7 kB</td>
+          <td>80</td><td>2.7 kB</td>
           <td></td><td>✔</td><td>✔</td><td>?</td><td>✔</td><td>✘</td>
           <td>none</td>
           <td>MIT</td>
@@ -952,8 +952,7 @@
     <pre><code><a href="https://classless.de/addons/themes.css">https://classless.de/addons/themes.css</a></code></pre>
     <p>Switch theme now:
     <select id="theme-2" onchange="switchTheme(this)">
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
+      <option value="">Classless</option>
       <option value="sepia">Sepia</option>
       <option value="nemesis">Nemesis</option>
       <option value="milligram">Milligram</option>
@@ -962,7 +961,6 @@
       <option value="skeleton">Skeleton</option>
       <option value="bootstrap">Bootstrap</option>
       <option value="medium">Medium</option>
-      <option value="tufte">Tufte</option>
     </select>
     </p>
 
@@ -999,13 +997,13 @@
   html.style.fontSize = (currentSize + addPx) + 'px';
 }
 function toggleDarkMode(el){
-  var theme='light'
+  var mode='light'
   if (el.innerText == '☪'){
-    el.innerText = '☀'; theme='dark';
+    el.innerText = '☀'; mode='dark';
   } else {
     el.innerText = '☪';
   }
-  document.documentElement.setAttribute('data-theme', theme)
+  document.documentElement.setAttribute('data-mode', mode)
 }
 </code></pre>
 
@@ -1073,7 +1071,7 @@ class SomeClass:
 
 <!-- JavaScript, only for convenience but not required for Classless. -->
 <script>
-  function switchTheme(el) { document.documentElement.setAttribute('data-theme', el.value) }
+  function switchTheme(el) { el.value ? document.documentElement.setAttribute('data-theme', el.value) : document.documentElement.removeAttribute('data-theme') }
 
   function switchCSS(cssid, el){ document.getElementById(cssid).href = el.value; }
 
@@ -1102,13 +1100,13 @@ class SomeClass:
   }
 
   function toggleDarkMode(el){
-    var theme='light'
+    var mode='light'
     if (el.innerText == '☪'){
-      el.innerText = '☀'; theme='dark';
+      el.innerText = '☀'; mode='dark';
     } else {
       el.innerText = '☪';
     }
-    document.documentElement.setAttribute('data-theme', theme)
+    document.documentElement.setAttribute('data-mode', mode)
   }
 </script>
 

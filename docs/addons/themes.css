@@ -7,15 +7,11 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic');
 
 /* for Nemesis */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap'); */
 
 /* for Sepia */
 @import url('https://fonts.cdnfonts.com/css/libertinus-serif');
 @import url('https://fonts.cdnfonts.com/css/libertinus-sans');
-
-/* light and dark: built into classless.css (light-dark() colors) */
-
-
 
 html[data-theme='sepia']{
 	--rem: 14pt;
@@ -23,84 +19,17 @@ html[data-theme='sepia']{
 	--font-p: 1em/1.6 'Libertinus Serif', Times, serif;
 	--font-h: 1em/1.6 'Libertinus Sans', Helvetica, sans;
 	--font-c: 85%/1.4 monospace;
-	--ornament: "∞ ∞ ∞"; 
-	/*--ornament: "❦ ❦ ❦"; "☙ ❧";*/
-	/* foreground   | background color */
-	--cfg:    #433;   --cbg: #fefbf4;
-	--cdark: #6c605c; --clight: #f3efea;
-	--cmed: #a8928e;
-	--clink: #bd0000;
-	--cemph: #a35403; --cemphbg:  #a3540310;
-}
-
-
-
-html[data-theme='milligram']{
-	--navpos: fixed;
-	--rem: 11pt;
-	--width: 800px;
-	--font-p: 300 1em/1.6 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
-	--font-h: 300 1em/1.3 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
-	--font-c: 86%/1.4 monospace;
-	--ornament: "‹‹‹ ›››";
-	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:   #606c76; --cbg: #fff;
-	--cdark: #6c605c; --clight: #f4f5f6;
-	--cmed: #d1d1d1;
-	--clink: #9b4dca;
-	--cemph: #9b4dca; --cemphbg: #9b4dca10;
-}
-
-html[data-theme='pure']{
-	--navpos: absolute;
-	--width: 768px;
-	--rem: 18px;
-	--font-p: 1em/1.6 Helvetica,Arial,sans-serif;
-	--font-h: 1em/1.6 Helvetica,Arial,sans-serif;
-	--font-c: 86%/1.4 monospace;
-	--ornament: "‹‹‹ ›››";
-	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:   #777;    --cbg: #fff;
-	--cdark: #777;    --clight: #f8f8ff;
-	--cmed: #e6e6e6;
-	--clink: #3b8bba;
-	--cemph: #1f8dd6; --cemphbg: #1f8dd610;
-}
-
-html[data-theme='sakura']{
-	--navpos: absolute;
-	--width: 684px;
-	--rem:  18px;
-	--font-p: 1em/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-	--font-h: 1em/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-	--font-c: .8em/1.4 monospace;
-	--ornament: "";
-	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:   #4a4a4a; --cbg: #f9f9f9;
-	--cdark: #4a4a4a; --clight: #f1f1f1;
-	--cmed: #d1d1d1;
-	--clink: #1d7484;
-	--cemph: #982c61; --cemphbg: #982c6110;
-}
-
-html[data-theme='skeleton']{
-	--navpos: absolute;
-	--rem: 15px;
-	--width: 800px;
-	--font-p: 1em/1.6 "Raleway", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--font-h: 1em/1.6 "Raleway", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--font-c: .9em/1.4 monospace;
-	--ornament: "───────";
-	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:   #222;    --cbg:    #fff;
-	--cdark: #4a4a4a; --clight: #f1f1f1;
-	--cmed: #e1e1e1;
-	--clink: #1eaedb;
-	--cemph: #0fa0ce; --cemphbg: #0fa0ce10;
+    --ornament: "— ◆ —";
+	/*--ornament:  "∞ ∞ ∞", "❦ ❦ ❦"; "☙ ❧";*/
+	/*                  light      dark */
+	--cfg:    light-dark(#433,    #e8e2d8);
+	--cbg:    light-dark(#fefbf4, #0a0f1e);
+	--cdark:  light-dark(#6c605c, #a39a8c);
+	--clight: light-dark(#f3efea, #131b33);
+	--cmed:   light-dark(#a8928e, #2e3554);
+	--clink:  light-dark(#bd0000, #a83b2a);
+	--cemph:  light-dark(#a35403, #e0b78b);
+	--cemphbg: light-dark(#a3540310, #e0b78b26);
 }
 
 html[data-theme='bootstrap']{
@@ -112,13 +41,99 @@ html[data-theme='bootstrap']{
 	--font-c: .9em/1.4 SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
 	--ornament: "";
 	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:  #212529;    --cbg:    #fff;
-	--cdark: #343a40; --clight: #f8f9fa;
-	--cmed: #6c757d;
-	--clink: #0d6efd;
-	--cemph: #7952b3; --cemphbg: #7952b310;
+	/* light, dark: colors of Bootstrap 5.3 (data-bs-theme="dark") */
+	--cfg:    light-dark(#212529, #dee2e6);
+	--cbg:    light-dark(#fff,    #212529);
+	--cdark:  light-dark(#343a40, #dee2e6bf);
+	--clight: light-dark(#f8f9fa, #2b3035);
+	--cmed:   light-dark(#6c757d, #495057);
+	--clink:  light-dark(#0d6efd, #6ea8fe);
+	--cemph:  light-dark(#7952b3, #a98eda);  /* dark: Bootstrap's $purple-300 */
+	--cemphbg: light-dark(#7952b310, #a98eda26);
 }
+
+html[data-theme='sakura']{
+	--navpos: absolute;
+	--width: 684px;
+	--rem:  18px;
+	--font-p: 1em/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+	--font-h: 1em/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+	--font-c: .8em/1.4 monospace;
+	--ornament: "";
+	--border: 1px solid var(--cmed);
+	/* light, dark: colors of sakura.css and sakura-dark.css */
+	--cfg:    light-dark(#4a4a4a, #c9c9c9);
+	--cbg:    light-dark(#f9f9f9, #222);
+	--cdark:  light-dark(#4a4a4a, #c9c9c9);
+	--clight: light-dark(#f1f1f1, #4a4a4a);
+	--cmed:   light-dark(#d1d1d1, #4a4a4a);
+	--clink:  light-dark(#1d7484, #fff);
+	--cemph:  light-dark(#982c61, #fff);
+	--cemphbg: light-dark(#982c6110, #ffffff10);
+}
+
+html[data-theme='milligram']{
+	--navpos: fixed;
+	--rem: 11pt;
+	--width: 800px;
+	--font-p: 300 1em/1.6 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+	--font-h: 300 1em/1.3 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+	--font-c: 86%/1.4 monospace;
+	--ornament: "‹‹‹ ›››";
+	--border: 1px solid var(--cmed);
+	/* light, dark (Milligram has no dark mode: derived from its palette) */
+	--cfg:    light-dark(#606c76, #c4cbd1);
+	--cbg:    light-dark(#fff,    #1f2124);
+	--cdark:  light-dark(#6c605c, #a8a09d);
+	--clight: light-dark(#f4f5f6, #2a2d31);
+	--cmed:   light-dark(#d1d1d1, #43474d);
+	--clink:  light-dark(#9b4dca, #b57edc);  /* dark: lighter purple for contrast */
+	--cemph:  light-dark(#9b4dca, #b57edc);
+	--cemphbg: light-dark(#9b4dca10, #b57edc26);
+}
+
+html[data-theme='pure']{
+	--navpos: absolute;
+	--width: 768px;
+	--rem: 18px;
+	--font-p: 1em/1.6 Helvetica,Arial,sans-serif;
+	--font-h: 1em/1.6 Helvetica,Arial,sans-serif;
+	--font-c: 86%/1.4 monospace;
+	--ornament: "‹‹‹ ›››";
+	--border: 1px solid var(--cmed);
+	/* light, dark (Pure has no dark mode: derived from its palette) */
+	--cfg:    light-dark(#777,    #b0b3b8);
+	--cbg:    light-dark(#fff,    #1d1f23);
+	--cdark:  light-dark(#777,    #b0b3b8);
+	--clight: light-dark(#f8f8ff, #25282e);
+	--cmed:   light-dark(#e6e6e6, #383c44);
+	--clink:  light-dark(#3b8bba, #5ea7d6);
+	--cemph:  light-dark(#1f8dd6, #4aa8e8);
+	--cemphbg: light-dark(#1f8dd610, #4aa8e826);
+}
+
+
+
+html[data-theme='skeleton']{
+	--navpos: absolute;
+	--rem: 15px;
+	--width: 800px;
+	--font-p: 1em/1.6 "Raleway", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-h: 1em/1.6 "Raleway", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-c: .9em/1.4 monospace;
+	--ornament: "───────";
+	--border: 1px solid var(--cmed);
+	/* light, dark (Skeleton has no dark mode: derived from its palette) */
+	--cfg:    light-dark(#222,    #e1e1e1);
+	--cbg:    light-dark(#fff,    #1b1b1b);
+	--cdark:  light-dark(#4a4a4a, #b5b5b5);
+	--clight: light-dark(#f1f1f1, #262626);
+	--cmed:   light-dark(#e1e1e1, #3a3a3a);
+	--clink:  light-dark(#1eaedb, #1eaedb);
+	--cemph:  light-dark(#0fa0ce, #33c3f0);  /* dark: Skeleton's primary button color */
+	--cemphbg: light-dark(#0fa0ce10, #33c3f026);
+}
+
 
 
 
@@ -131,38 +146,23 @@ html[data-theme='medium']{
 	--font-c: .9em/1.4 Consolas,"Liberation Mono","Courier New",monospace;
 	--ornament: "";
 	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:  #292929;    --cbg:    #fff;
-	--cdark: #343a40; --clight: #fafafa;
-	--cmed: #757575;
-	--clink: #1a8917;
-	--cemph: #1a8917; --cemphbg: #1a891710;
-}
-
-
-html[data-theme='tufte']{
-	--rem: 15px;
-	--navpos: absolute;
-	--width: 800px;
-	--font-p: 1.4em/2 et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
-	--font-h: 1.4em/1.5 et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
-	--font-c: .9em/1.4 Consolas,"Liberation Mono","Courier New",monospace;
-	--ornament: "";
-	--border: 1px solid var(--cmed);
-	/* foreground   | background color */
-	--cfg:   #111;    --cbg:    #fffff8;
-	--cdark: #111;    --clight: #fffff8;
-	--cmed: #b4d5fe;
-	--clink: #111;
-	--cemph: #111;
+	/* light, dark (Medium's website has no dark mode: derived from its palette) */
+	--cfg:    light-dark(#292929, #e6e6e6);
+	--cbg:    light-dark(#fff,    #191919);
+	--cdark:  light-dark(#343a40, #b3b3b3);
+	--clight: light-dark(#fafafa, #242424);
+	--cmed:   light-dark(#757575, #6b6b6b);
+	--clink:  light-dark(#1a8917, #4caf50);  /* dark: brighter green for contrast */
+	--cemph:  light-dark(#1a8917, #4caf50);
+	--cemphbg: light-dark(#1a891710, #4caf5026);
 }
 
 
 
-/* Nemesis: light mode like Sepia, dark mode in navy, cream, blood red and gold.
-   data-theme="nemesis" follows the system setting. The :has() part keeps the theme
-   on the demo page, whose light/dark toggle replaces data-theme with "light"/"dark". */
-html[data-theme='nemesis'], html:has(option[value='nemesis']:checked) {
+
+
+/* Nemesis: light mode like Sepia, dark mode in navy, cream, blood red and gold */
+html[data-theme='nemesis'] {
 	--rem: 13pt;
 	--width: 46rem;
 	--font-p: 1em/1.75 'Palatino Linotype', Palatino, 'Book Antiqua', P052, 'URW Palladio L', serif;
@@ -175,10 +175,7 @@ html[data-theme='nemesis'], html:has(option[value='nemesis']:checked) {
 	--cdark:  light-dark(#6c605c, #a39a8c);
 	--clight: light-dark(#f3efea, #131b33);
 	--cmed:   light-dark(#a8928e, #2e3554);
-	--clink:  light-dark(#a83b2a, #e0b78b);
-	--cemph:  light-dark(#a35403, #a83b2a);
-	--cemphbg: light-dark(#a3540314, #a83b2a26);
+	--clink:  light-dark(#a83b2a, #a83b2a);
+	--cemph:  light-dark(#a35403, #e0b78b);
+	--cemphbg: light-dark(#a3540314, #e0b78b26);
 }
-html:root:root[data-theme='nemesis'] { color-scheme: light dark; }  /* beats classless.css, which treats named themes as light */
-:is(html[data-theme='nemesis'], html:has(option[value='nemesis']:checked)) h1 { font-size: 2.6em; font-weight: 300; letter-spacing: -.01em; }
-:is(html[data-theme='nemesis'], html:has(option[value='nemesis']:checked)) h2 { font-size: 1.9em; font-weight: 400; }

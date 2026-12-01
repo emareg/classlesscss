@@ -12,7 +12,7 @@ Table of Contents:
 
 
 :root {
-	color-scheme: light dark;  /* follow the system; data-theme can force one */
+	color-scheme: light dark;  /* follow the system; data-mode="light|dark" forces one */
 	--rem: 12pt;
 	--width: 50rem;
 	--navpos: absolute;  /* fixed | absolute */
@@ -31,9 +31,9 @@ Table of Contents:
 	--cemph:  light-dark(#088,    #0b9);
 	--cemphbg: light-dark(#0881,  #0b91);
 }
-:root[data-theme]:not([data-theme='dark']) { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; --dim: brightness(.9); }  /* --dim: softer images */
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --dim: brightness(.9); } }
+:root[data-mode='light'] { color-scheme: light; }
+:root[data-mode='dark'] { color-scheme: dark; --dim: brightness(.9); }  /* --dim: softer images */
+@media (prefers-color-scheme: dark) { :root:not([data-mode='light']) { --dim: brightness(.9); } }
 
 
 /* 2. Reset –––––––––––––––––––––––––––––––––––––––––––– */
@@ -88,11 +88,11 @@ dd { color: var(--cdark); }
 /* headings */
 h1, h2, h3, h4, h5 { margin: 2.2em 0 .6rem; font: var(--font-h); line-height: 1.25; clear: both; text-wrap: balance; }
 h1+h2, h2+h3, h3+h4, h4+h5 { margin-top: .6em; }  /* non-clashing headings */
-h1 { font-size: 1.65em; font-weight: 680; letter-spacing: -.015em; }
-h2 { font-size: 1.35em; font-weight: 600; margin-top: 3em; }
-h3, h4 { font-size: .9em; font-weight: 620; text-transform: uppercase; letter-spacing: .07em; }
-h4 { font-size: .78em; color: var(--cdark); }
-h5 { font-size: .95em; font-weight: 600; color: var(--cdark); }
+h1 { font-size: 2.6em; font-weight: 300; letter-spacing: -.01em;}
+h2 { font-size: 1.9em; font-weight: 400; }
+h3, h4 { font-size: 1em; font-weight: 620; text-transform: uppercase; letter-spacing: .07em; }
+h4 { font-size: .9em; color: var(--cdark); }
+h5 { font-size: .75em; font-weight: 600; color: var(--cdark); }
 h6 { font-size: 1em; font-weight: 600; display: inline; }
 h6 + p { display: inline; }
 
@@ -301,11 +301,12 @@ section:after {
 main aside {
 	position: absolute;
 	width: 8rem;      right: -8.6rem;
-	font-size: .8em; line-height: 1.4em;
+	font-size: .8em; line-height: 1.4em; color: var(--cdark)
 }
 @media (max-width: 70rem) { main aside { position: static; width: auto; margin: .5rem 0; padding-left: .8rem; border-left: var(--border); } }
 
 /* forms and inputs  */
+select { color: var(--clink); }
 textarea, input:not([type=range]), select {
 	font: var(--font-h);
 	border-radius: 4px;
@@ -314,6 +315,7 @@ textarea, input:not([type=range]), select {
 	color: var(--cfg);
 	background-color: var(--clight);
 }
+select { color: var(--clink); }
 fieldset select, input:not([type=checkbox]):not([type=radio]) {
 	display: block;
 	width: 100%;
@@ -335,8 +337,7 @@ textarea:hover, select:hover, input:not([type=checkbox]):not([type*='ra']):hover
 textarea:focus, select:focus, input:not([type=checkbox]):not([type*='ra']):focus {
 	box-shadow: 0 0 5px var(--clink); outline: none;  /* glow replaces the focus outline */
 }
-p>button { padding: .15em .7em; margin: 0 .3em; }
-p>select { padding: .15em .5em; margin: 0 .3em; }
+p>button, p>select { padding: .15em .5em; margin: 0 .3em; }
 
 /* 5. Bootstrap-compatible classes ––––––––––––––––––––– */
 
