@@ -11,7 +11,9 @@
     "test:browsers": "playwright test",
     "test:docker": "tests/docker.sh",
     "screenshots": "SCREENSHOTS=1 tests/docker.sh",
-    "generate": "tests/generate.sh"
+    "generate": "tests/generate.sh",
+    "sri": "node tests/sri.js",
+    "sri:fix": "node tests/sri.js --fix"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

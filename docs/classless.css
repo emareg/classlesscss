@@ -53,7 +53,7 @@ ul, ol, dl, fieldset, pre, pre > code {
 summary:focus-visible { outline-offset: -2px; }  /* details clips outside */
 
 /* reset clickable things  (FF Bug: select:hover prevents usage) */
-a, button, select, summary { color: var(--clink); cursor: pointer; }
+a, button, select, summary, ::file-selector-button { color: var(--clink); cursor: pointer; }
 
 
 /* 3. Base Style ––––––––––––––––––––––––––––––––––––––– */
@@ -306,34 +306,28 @@ main aside {
 @media (max-width: 70rem) { main aside { position: static; width: auto; margin: .5rem 0; padding-left: .8rem; border-left: var(--border); } }
 
 /* forms and inputs  */
-select { color: var(--clink); }
-textarea, input:not([type=range]), select {
-	font: var(--font-h);
-	border-radius: 4px;
-	border: 1.5px solid transparent;
-	padding: .4em .8em;
-	color: var(--cfg);
-	background-color: var(--clight);
+textarea, input:not([type=range]), select, button, ::file-selector-button {  /* fields and buttons */
+	border: 1.5px solid transparent; border-radius: 4px; background-color: var(--clight);
 }
-select { color: var(--clink); }
-fieldset select, input:not([type=checkbox]):not([type=radio]) {
+textarea, input:not([type=range]), select { font: var(--font-h); padding: .4em .8em; color: var(--cfg); }
+fieldset select, input:not([type=checkbox], [type=radio], [type=submit], [type=button], [type=reset]) {
 	display: block;
 	width: 100%;
 	margin: 0 0 1rem;
 }
-button, input:is([type=submit], [type=button], [type=reset]) {
+button, input:is([type=submit], [type=button], [type=reset]), ::file-selector-button {
 	font: inherit; font-weight: 550; line-height: 1.3; letter-spacing: .08em;
-	border: 1.5px solid transparent; border-radius: 4px;
-	padding: .5rem 1rem; margin: .3rem .3rem .3rem 0;
-	color: var(--clink); background: var(--clight);
+	padding: .5rem 1rem; margin: .3rem .3rem .3rem 0; color: var(--clink);
 }
 button:hover { background: color-mix(in srgb, var(--cfg) 10%, transparent); }
 button:active { transform: scale(.98); }
 :is(button, input)[type=submit] { background: var(--clink); color: var(--cbg); }
 :is(button, input)[type=submit]:hover { background: color-mix(in srgb, var(--clink) 88%, var(--cfg)); }
-button[disabled] { opacity: .42; cursor: not-allowed; transform: none; }
+:is(button, input, select, textarea):disabled { opacity: .42; cursor: not-allowed; transform: none; }
+input[type=file] { padding: 1.5rem 1rem; border: 1.5px dashed var(--cmed); cursor: pointer; }
 fieldset { border-radius: 4px; border: var(--border); padding: .5em 1em; }
-textarea:hover, select:hover, input:not([type=checkbox]):not([type*='ra']):hover { border-color: var(--cmed); }
+textarea:hover, select:hover, input:not([type=checkbox]):not([type*='ra']):hover { border: 1.5px solid var(--cmed); }
+input[type=file]:is([required]:valid, :drop) { border: 1.5px solid var(--cemph); }  /* files chosen; :drop (dragging over) when browsers support it */
 textarea:focus, select:focus, input:not([type=checkbox]):not([type*='ra']):focus {
 	box-shadow: 0 0 5px var(--clink); outline: none;  /* glow replaces the focus outline */
 }

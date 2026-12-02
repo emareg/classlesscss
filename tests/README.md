@@ -28,6 +28,16 @@ The line budgets are in `css-structure.json`.
 The deletability check is static: it proves that removing a block leaves valid CSS,
 not that the remaining blocks look the same.
 
+## Release: cdnjs links
+
+`docs/index.html` and the Readme show cdnjs links with SRI hashes. cdnjs publishes the files of
+each git tag unchanged, so the hashes are computed from the local files:
+
+```bash
+npm run sri       # check: hashes match the files, link version matches classless.css
+npm run sri:fix   # update the hashes, as the last step before tagging
+```
+
 ## Visual regression (optional)
 
 Pixel baselines depend on fonts and platform, so they are created locally and not committed.

@@ -102,7 +102,7 @@
 
 <!-- JavaScript, only for convenience but not required for Classless. -->
 <script>
-    function switchTheme(el) { document.documentElement.setAttribute('data-theme', el.value) }
+    function switchTheme(el) { el.value ? document.documentElement.setAttribute('data-theme', el.value) : document.documentElement.removeAttribute('data-theme') }
   
     function switchCSS(cssid, el){ document.getElementById(cssid).href = el.value; }
   
@@ -114,13 +114,13 @@
     }
   
     function toggleDarkMode(el){
-      var theme='light'
+      var mode='light'
       if (el.innerText == '☪'){
-        el.innerText = '☀'; theme='dark';
+        el.innerText = '☀'; mode='dark';
       } else {
         el.innerText = '☪';
       }
-      document.documentElement.setAttribute('data-theme', theme)
+      document.documentElement.setAttribute('data-mode', mode)
     }
   </script>
 

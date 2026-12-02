@@ -9,7 +9,7 @@ A modern refresh: built-in dark mode, a calmer look with clearer hierarchy, and 
 
 ### Changelog
 
-* Built-in dark mode: colors follow the system setting via `light-dark()`; `data-theme="light"` or `"dark"` forces one. The dark colors moved from `addons/themes.css` into `classless.css`.
+* Built-in dark mode: colors follow the system setting via `light-dark()`; `data-mode="light"` or `"dark"` forces one. Themes are chosen independently with `data-theme`, and Sepia and the new Nemesis theme have both modes.
 * New typography: bold `<h1>`, semibold `<h2>`, uppercase `<h3>`/`<h4>` labels, gray `<h4>`/`<h5>`; balanced line breaks for headings and paragraphs
 * Section numbers in gray without trailing dot; caption labels (*Figure 1:*, *Table 2:*, *Listing 1:*) in text color, caption text in gray
 * Quieter tables: small gray headers, numbers aligned in columns, hover only on body rows
