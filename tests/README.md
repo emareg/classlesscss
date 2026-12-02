@@ -31,11 +31,13 @@ not that the remaining blocks look the same.
 ## Release: cdnjs links
 
 `docs/index.html` and the Readme show cdnjs links with SRI hashes. cdnjs publishes the files of
-each git tag unchanged, so the hashes are computed from the local files:
+each git tag unchanged, so the hashes are checked against the local files (current version) or the
+file in the git tag (older versions, e.g. `v1.1`). Minified `.min.css` files are made by cdnjs; their
+hashes are checked against the cdnjs API (needs internet).
 
 ```bash
-npm run sri       # check: hashes match the files, link version matches classless.css
-npm run sri:fix   # update the hashes, as the last step before tagging
+npm run sri       # check all cdnjs links
+npm run sri:fix   # update hashes that can be computed locally, as the last step before tagging
 ```
 
 ## Visual regression (optional)

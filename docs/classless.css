@@ -65,10 +65,11 @@ body {
 	font: var(--font-p);
 	color: var(--cfg);
 	padding: 3.0rem .6rem 0;
+	min-height: 100vh; min-height: 100svh;
 	overflow-x: hidden;
 	overflow-wrap: break-word;  /* long words and URLs wrap instead of being cut off */
 }
-body > footer { margin: 8rem 0 2rem; font-size: .87em; color: var(--cdark); }
+body > footer { margin: 8rem 0 2rem; font-size: .87em; color: var(--cdark); position: sticky; top: 100vh; }
 p { margin: .6em 0; text-wrap: pretty; }
 
 /* links */
@@ -97,7 +98,7 @@ h6 { font-size: 1em; font-weight: 600; display: inline; }
 h6 + p { display: inline; }
 
 /* tables */
-table, :where(:has(> math[display=block])) { display: block; overflow-x: auto; }  /* scroll wide tables and equations */
+table, :where(:has(> math[display=block])) { display: block; overflow-x: auto; }
 td, th {
 	padding: .55em .8em;
 	text-align: right;
@@ -203,7 +204,7 @@ article p>cite > *:only-child, [data-tooltip]:before, dialog, [popover] {
 	color: var(--cfg); background: var(--cbg); border: var(--border); border-radius: 4px;
 	box-shadow: 0 2px 10px #0003;
 }
-dialog, [popover] { margin: auto; padding: 1rem 1.5rem; }  dialog::backdrop { background: #0004; backdrop-filter: blur(2px); }  /* dim and blur the page */
+dialog, [popover] { margin: auto; padding: 1rem 1.5rem; }  dialog::backdrop { background: #0004; backdrop-filter: blur(2px); }
 [data-tooltip], article p>cite:before { color: var(--clink); border: .8rem solid transparent; margin: -.8rem; cursor: help; }
 
 /* navbar */
@@ -214,7 +215,7 @@ body>nav, header nav {
 	top: 0; left: -40vw; right: -40vw;
 	padding: 0 40vw;
 	z-index: 41;
-	background: linear-gradient(var(--clight) 0 0) color-mix(in srgb, var(--cbg) 90%, transparent);  /* tint over 90% page color */
+	background: linear-gradient(var(--clight) 0 0) color-mix(in srgb, var(--cbg) 90%, transparent);
 	backdrop-filter: blur(12px);
 	border-bottom: var(--border);
 }
@@ -297,7 +298,7 @@ section:after {
 	content: var(--ornament);
 }
 
-/* side menu (aside is not intended for use in a paragraph!) */
+/* side menu */
 main aside {
 	position: absolute;
 	width: 8rem;      right: -8.6rem;
@@ -306,7 +307,7 @@ main aside {
 @media (max-width: 70rem) { main aside { position: static; width: auto; margin: .5rem 0; padding-left: .8rem; border-left: var(--border); } }
 
 /* forms and inputs  */
-textarea, input:not([type=range]), select, button, ::file-selector-button {  /* fields and buttons */
+textarea, input:not([type=range]), select, button, ::file-selector-button {
 	border: 1.5px solid transparent; border-radius: 4px; background-color: var(--clight);
 }
 textarea, input:not([type=range]), select { font: var(--font-h); padding: .4em .8em; color: var(--cfg); }

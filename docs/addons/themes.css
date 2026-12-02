@@ -27,7 +27,7 @@ html[data-theme='sepia']{
 	--cdark:  light-dark(#6c605c, #a39a8c);
 	--clight: light-dark(#f3efea, #131b33);
 	--cmed:   light-dark(#a8928e, #2e3554);
-	--clink:  light-dark(#bd0000, #a83b2a);
+	--clink:  light-dark(#bd0000, #b84b3a);
 	--cemph:  light-dark(#a35403, #e0b78b);
 	--cemphbg: light-dark(#a3540310, #e0b78b26);
 }
@@ -157,25 +157,3 @@ html[data-theme='medium']{
 	--cemphbg: light-dark(#1a891710, #4caf5026);
 }
 
-
-
-
-
-/* Nemesis: light mode like Sepia, dark mode in navy, cream, blood red and gold */
-html[data-theme='nemesis'] {
-	--rem: 13pt;
-	--width: 46rem;
-	--font-p: 1em/1.75 'Palatino Linotype', Palatino, 'Book Antiqua', P052, 'URW Palladio L', serif;
-	--font-h: 1em/1.2 'Cormorant Garamond', Garamond, 'EB Garamond', serif;
-	--font-c: .85em/1.5 'Courier New', monospace;
-	--ornament: "— ◆ —";
-	/*                  light      dark */
-	--cfg:    light-dark(#433,    #e8e2d8);
-	--cbg:    light-dark(#fefbf4, #0a0f1e);
-	--cdark:  light-dark(#6c605c, #a39a8c);
-	--clight: light-dark(#f3efea, #131b33);
-	--cmed:   light-dark(#a8928e, #2e3554);
-	--clink:  light-dark(#a83b2a, #a83b2a);
-	--cemph:  light-dark(#a35403, #e0b78b);
-	--cemphbg: light-dark(#a3540314, #e0b78b26);
-}
