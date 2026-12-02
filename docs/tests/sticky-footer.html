@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classless.css – Sticky Footer</title>
+  <link rel="stylesheet" href="../classless.css">
+</head>
+<body>
+  <main>
+    <h1>Sticky Footer</h1>
+    <p>This page has little content. Still, the footer sits at the bottom of the window, not right below this text.</p>
+    <p>Classless needs no class or wrapper for this: <code>body</code> is at least as tall as the window, and <code>body &gt; footer</code> uses <code>position: sticky; top: 100vh</code>. The footer moves down into the free space at the end of the page, but never further, so it never covers the content.</p>
+    <details>
+      <summary>Add more content</summary>
+      <p>With more content than fits in the window, the footer simply follows it, as on any long page. Close this box again to see the footer return to the bottom of the window.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+    </details>
+  </main>
+  <footer>
+    <p>This is the page footer: <code>&lt;footer&gt;</code> directly inside <code>&lt;body&gt;</code>. <a href="index.html">Back to the test pages</a></p>
+  </footer>
+</body>
+</html>
