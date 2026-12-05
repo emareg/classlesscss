@@ -48,19 +48,28 @@ a, button, select, summary { color: var(--clink); cursor: pointer; }
 
 
 /* 3. Base Style ––––––––––––––––––––––––––––––––––––––– */
+ /* 3. Base Style –––––––––––––––––––––––––––––––––––––━━ */
 html { font-size: var(--rem); background: var(--cbg); }
-body {
-	position: relative;
-	margin: auto;
-	max-width: var(--width);
-	font: var(--font-p);
-	color: var(--cfg);
-	padding: 3.0rem .6rem 0;
-	overflow-x: hidden;
-}
-body > footer { margin: 10rem 0 0; font-size: 90%; }
-p { margin: .6em 0; }
 
+body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: auto;
+    max-width: var(--width);
+    font: var(--font-p);
+    color: var(--cfg);
+    padding: 3.0rem .6rem 0;
+    overflow-x: hidden;
+}
+
+body > footer {
+    margin: auto 0 1rem;
+    font-size: 90%;
+}
+
+p { margin: .6em 0; }
 /* links */
 a[href]{ text-decoration: underline solid 1.5px var(--cmed); text-underline-position: under; }
 a[href^="#"] {text-decoration: none; }
