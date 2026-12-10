@@ -93,7 +93,7 @@ h1 { font-size: 2.6em; font-weight: 300; letter-spacing: -.01em;}
 h2 { font-size: 1.9em; font-weight: 400; }
 h3, h4 { font-size: 1em; font-weight: 620; text-transform: uppercase; letter-spacing: .07em; }
 h4 { font-size: .9em; color: var(--cdark); }
-h5 { font-size: .75em; font-weight: 600; color: var(--cdark); }
+h5 { font-size: .75em; font-weight: 400; text-transform: uppercase; color: var(--cdark); }
 h6 { font-size: 1em; font-weight: 600; display: inline; }
 h6 + p { display: inline; }
 
@@ -132,7 +132,7 @@ pre > code { margin: 0; padding: .9em 1.1em; border-left: 2px solid var(--cemph)
 kbd { border: 1px solid var(--cmed); box-shadow: inset 0 -1px 0 var(--cmed); }
 
 /* misc */
-blockquote { border-left: 2px solid var(--cemph); padding: 0 0 0 1rem; }
+blockquote { border-left: 2px solid var(--cemph); padding: 0 0 0 1rem; font-size: 1.13em; }
 time, small { color: var(--cdark); }
 hr { border: 0; border-top: 1px solid var(--cmed); margin: 2.5rem 0; }
 nav { width: 100%; background-color: var(--clight); }
@@ -373,7 +373,7 @@ p>button, p>select { padding: .15em .5em; margin: 0 .3em; }
 .m-1, .my-1, .mt-1 { margin-top:    1.0rem !important; }
 .m-1, .my-1, .mb-1 { margin-bottom: 1.0rem !important; }
 
-/* pading */
+/* padding */
 .p-0 { padding: 0 !important; }
 .p-1, .px-1, .pr-1 { padding-right:  1.0rem !important; }
 .p-1, .px-1, .pl-1 { padding-left:   1.0rem !important; }
@@ -382,7 +382,8 @@ p>button, p>select { padding: .15em .5em; margin: 0 .3em; }
 
 /* be print friendly */
 @media print { 
-	@page { margin: 1.5cm 2cm; } 
+	@page { margin: 1.5cm 2cm; }
+    :root, :root[data-mode] { color-scheme: light; }
 	html {font-size: 9pt!important; } 
 	body { max-width: 27cm; }
 	p { orphans: 2; widows: 2; }
