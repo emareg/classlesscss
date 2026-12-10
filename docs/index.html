@@ -55,14 +55,15 @@
       <li><b>Responsive.</b> We use media queries, <code>em/rem</code> units, and smart overflows for tables and code.</li>
       <li><b>Bootstrap Compatible.</b> The few classes use the same names as Bootstrap.</li>
     </ul>
-    <p>¹: we import the font 'Open Sans' but if it fails, we fallback to Helvetica.</br>
+    <p>¹: we import the font 'Open Sans' but if it fails, we fallback to Helvetica.<br>
     ²: we also offer a pre-made tiny version (80 lines) with only the base styles.</p>
 
     <h2>Getting Started</h2>
-    <p>For testing, you can simply insert the following line into your HTML file. For production, please host the classless.css file yourself.</p>
-    
-    <pre><code>&lt;link rel="stylesheet" href="<a href="https://classless.de/classless.css">https://classless.de/classless.css</a>"&gt;</code></pre>
-    <a href="classless.css" download="classless.css"><button>Download Full CSS</button></a>
+    <p>Insert the following line into your HTML file. It loads a fixed version from the <a href="https://cdnjs.com/libraries/classlesscss">cdnjs</a> CDN with the <code>integrity</code> hash and the browser rejects the file in case it was changed.</p>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/classlesscss/1.1/classless.min.css"
+  integrity="sha512-AyDth4sTZeHxOuYqPS9nwLG9mB370fzdAGYMmsXQcO6ZmyNbAp8mgQSfEXBxKiWvUHJ6oZb8Eg33GYhvgrTKjw==" crossorigin="anonymous" referrerpolicy="no-referrer"&gt;</code></pre>
+    <p>For quick tests, <code>https://classless.de/classless.css</code> always serves the latest version. In both cases, CDN and GitHub sees your visitors' IP addresses. If you want to avoid that, host the file yourself:</p>
+    <a href="classless.css" download="classless.css">Download Full CSS</a>
 
     <h5>Tiny Version</h5>
     <p>We also offer a pre-made tiny version (80 lines, 2.7 kB) with only the most basic styles for text, tables, figures, and code.<br>Test now: 
@@ -71,8 +72,9 @@
           <option value="classless-tiny.css">Tiny</option>
       </select>
     </p>   
-    <pre><code>&lt;link rel="stylesheet" href="https://classless.de/classless-tiny.css"&gt;</code></pre>
-    <a href="classless-tiny.css" download="classless-tiny.css"><button>Download Tiny CSS</button></a>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/classlesscss/1.1/classless-tiny.css"
+  integrity="sha512-CCVujy6txNxtqknSmI0ImK40laNkVDOWAzBjXHs2fk2zFKuUaZ/DIV3RlLRWbTrS+6L2i63DnRVn0DFfesAyMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"&gt;</code></pre>
+    <a href="classless-tiny.css" download="classless-tiny.css">Download Tiny CSS</a>
 
     <h5>Look at this Code</h5>
     <p>The page you are seeing right now, is already a demo of pure classless.css. We do not use any additional custom CSS to make this demo look better than what Classless provides.</p>
@@ -84,16 +86,14 @@
     
     <p>Switch theme now:
       <select id="theme" onchange="switchTheme(this)">
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
+        <option value="">Classless</option>
         <option value="sepia">Sepia</option>
+        <option value="bootstrap">Bootstrap</option>
         <option value="milligram">Milligram</option>
         <option value="pure">Pure</option>
         <option value="sakura">Sakura</option>
         <option value="skeleton">Skeleton</option>
-        <option value="bootstrap">Bootstrap</option>
         <option value="medium">Medium</option>
-        <option value="tufte">Tufte</option>
       </select>
     </p>
 
@@ -179,7 +179,7 @@
           <td>MIT</td>
         </tr>
         <tr><td>Classless Tiny</td>
-          <td>91</td><td>2.7 kB</td>
+          <td>80</td><td>2.7 kB</td>
           <td></td><td>✔</td><td>✔</td><td>?</td><td>✔</td><td>✘</td>
           <td>none</td>
           <td>MIT</td>
@@ -288,7 +288,6 @@
     <p>You can use the standard html5 tags such as <code>&lt;b&gt;</code> or <code>&lt;strong&gt;</code> for <b>bold</b> text, <code>&lt;i&gt;</code> or <code>&lt;em&gt;</code> for <i>italic</i> text and <code>&lt;u&gt;</code> for <u>underlined</u> text.</p>
     <p>Use <code>&lt;sub&gt;</code> for subscripts like in H<sub>2</sub>O.</p>
     <p><small>This small text uses <code>&lt;small&gt;</code> for for fine print, etc.</small></p>
-    <p><big>This big text uses <code>&lt;big&gt;</code> for a lead paragraph</big></p>
     <p>Inline quotations with <code>&lt;q&gt;</code> such as <q>Anna shouted: <q>This is Lars’ car!</q>, when he saw him.</q> insert automatically the correct quotation marks.</p>
     <p><cite>This is a citation.</cite></p>
     <p>Sometimes, I need to <del>delete</del>, <ins>insert</ins>, or <mark>mark</mark> certain words.</p>
@@ -342,6 +341,7 @@
     <div class="row">
       <div class="col">
         <table>
+          <caption>Use of thead and tbody.</caption>
           <thead><tr>
             <th>
               Head 1
@@ -358,11 +358,11 @@
               <td>D</td>      
             </tr>          
           </tbody>
-          <caption>Use of thead and tbody.</caption> 
         </table>
       </div>
       <div class="col pt-1">
         <pre><code class="language-html">&lt;table&gt;
+ &lt;caption&gt;Use of ...&lt;/caption&gt;
  &lt;thead&gt;
   &lt;tr&gt;
    &lt;th&gt;Head 1&lt;/th&gt;      
@@ -372,7 +372,6 @@
  &lt;tbody&gt;
       ...                
  &lt;/tbody&gt;
- &lt;caption&gt;Use of ...&lt;/caption&gt; 
 &lt;/table&gt;</code></pre>
 
       </div>
@@ -383,6 +382,7 @@
   <div class="row">
     <div class="col">      
       <table>
+        <caption>Cells spanning several rows or columns.</caption>
         <thead>
         <tr>
           <th colspan="2">Test</th>
@@ -393,7 +393,6 @@
         <tbody>
         <tr><td>4</td><td>2</td><td>X</td></tr>
         </tbody>
-      <caption>Cells spanning several rows or columns.</caption> 
       </table>
     </div>
     <div class="col">
@@ -624,7 +623,7 @@
       <p>This is a card wrapped inside an <code>&lt;aside&gt;</code> element.</p>
       </div>
     </aside>
-    <p>You can place side notes using the <code>&lt;aside&gt;</code> element. The side notes are considered supplementary and are removed on narrow screens with a width lower than <code>40rem</code>. So, if you read this on a mobile device, you cannot see the side note.</p> 
+    <p>You can place side notes using the <code>&lt;aside&gt;</code> element. On wide screens they sit in the margin; below <code>70rem</code> they appear as indented notes in the text flow.</p> 
 
 
 
@@ -658,6 +657,9 @@
               <option>Option Three</option>
             </optgroup>
           </select>
+
+          <label for="in_file">Files: drop them here or click to choose</label>
+          <input id="in_file" type="file" multiple required>
       </fieldset>
 
       <fieldset id="forms__checkbox">
@@ -705,6 +707,12 @@
         <pre><code class="language-html">a &lt;span data-tooltip="A tooltip note."&gt;label&lt;/span&gt;</code></pre>
       </div>
     </div>
+
+    <p>A <code>&lt;dialog&gt;</code> uses the same box and dims the page:
+      <button type="button" onclick="this.parentElement.nextElementSibling.showModal()">Open dialog</button>
+      A <code>popover</code> uses the same box without dimming: <button type="button" popovertarget="demo-popover">Open popover</button></p>
+    <dialog><p>This is a dialog.</p><form method="dialog"><button>Close</button></form></dialog>
+    <div popover id="demo-popover"><p>This is a popover. Click outside to close it.</p></div>
 
     <p>Citation work within the <code>&lt;cite&gt;</code> tag and will automatically increase a counter. Just make sure to put exactly one child element within the <code>&lt;cite&gt;</code> tag.</p>
     <div class="row">
@@ -802,7 +810,7 @@
       </div>
     </div>
 
-    <p>Any <code class="language-html">&lt;img&gt;</code> directly within the card will span the full width.</p>
+    <p>An <code class="language-html">&lt;img&gt;</code> that is the first element of a card spans its full width.</p>
 
     <div class="row">
       <div class="col">
@@ -842,13 +850,13 @@
       <div class="col">
         <div class="card hint">
           <p>Hint for Cards</p>
-          <p>The first <code>&lt;p&gt</code> tag will be the card heading for info/warn.</p>               
+          <p>The first <code>&lt;p&gt;</code> tag will be the card heading for info/warn.</p>               
         </div>
       </div>
       <div class="col">
         <div class="card warn">
           <p>Warning</p>
-          <p>The first <code>&lt;p&gt</code> tag will be the card heading for info/warn.</p>               
+          <p>The first <code>&lt;p&gt;</code> tag will be the card heading for info/warn.</p>               
         </div>        
       </div>
     </div>  
@@ -910,9 +918,9 @@
     <pre><code><a href="https://classless.de/addons/tabbox.css">https://classless.de/addons/tabbox.css</a></code></pre>
 
     <p>Use extra CSS file:
-      <select id="selcss" onchange="switchCSS('tabcss', this)" class="p-0">
+      <select id="selcss-tab" onchange="switchCSS('tabcss', this)" class="p-0">
           <option value="addons/tabbox.css">Activated</option>
-          <option value="">Deactivated</option>
+          <option value="data:text/css,">Deactivated</option>
       </select>
     </p>
 
@@ -945,17 +953,16 @@
     <p>You can easily change the overall theme with the variables in the beginning. Some premade themes are available in the following file:</p>
     <pre><code><a href="https://classless.de/addons/themes.css">https://classless.de/addons/themes.css</a></code></pre>
     <p>Switch theme now:
-    <select id="theme" onchange="switchTheme(this)">
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
+    <select id="theme-2" onchange="switchTheme(this)">
+      <option value="">Classless</option>
       <option value="sepia">Sepia</option>
+      <option value="nemesis">Nemesis</option>
       <option value="milligram">Milligram</option>
       <option value="pure">Pure</option>
       <option value="sakura">Sakura</option>
       <option value="skeleton">Skeleton</option>
       <option value="bootstrap">Bootstrap</option>
       <option value="medium">Medium</option>
-      <option value="tufte">Tufte</option>
     </select>
     </p>
 
@@ -992,13 +999,13 @@
   html.style.fontSize = (currentSize + addPx) + 'px';
 }
 function toggleDarkMode(el){
-  var theme='light'
+  var mode='light'
   if (el.innerText == '☪'){
-    el.innerText = '☀'; theme='dark';
+    el.innerText = '☀'; mode='dark';
   } else {
     el.innerText = '☪';
   }
-  document.documentElement.setAttribute('data-theme', theme)
+  document.documentElement.setAttribute('data-mode', mode)
 }
 </code></pre>
 
@@ -1009,8 +1016,8 @@ function toggleDarkMode(el){
     <pre><code><a href="https://classless.de/addons/hljs-style.css">https://classless.de/addons/hljs-style.css</a></code></pre>
 
     <p>Try highlightjs.org:
-      <select id="selcss" onchange="switchCSS('hlcss', this)" class="p-0">
-          <option value="" selected>Deactivated</option>
+      <select id="selcss-hl" onchange="switchCSS('hlcss', this)" class="p-0">
+          <option value="data:text/css," selected>Deactivated</option>
           <option value="addons/hljs-style.css">Activated</option>
       </select>
     </p>
@@ -1058,7 +1065,6 @@ class SomeClass:
       <a href="tel:+1234567890">+1234567890</a>
     </p>
   </footer>
-</body>
 
 <!-- Extra CSS -->
 <link id="tabcss"   rel="stylesheet" href="addons/tabbox.css" />
@@ -1067,9 +1073,26 @@ class SomeClass:
 
 <!-- JavaScript, only for convenience but not required for Classless. -->
 <script>
-  function switchTheme(el) { document.documentElement.setAttribute('data-theme', el.value) }
+  function switchTheme(el) { el.value ? document.documentElement.setAttribute('data-theme', el.value) : document.documentElement.removeAttribute('data-theme') }
 
   function switchCSS(cssid, el){ document.getElementById(cssid).href = el.value; }
+
+  // Highlight hidden interactions (tooltips, abbreviations, citations) while scrolling:
+  // appears when scrolling starts, stays .5s after it stops, then fades out in .2s.
+  (function () {
+    let timer;
+    function highlight(on) {
+      document.querySelectorAll('[data-tooltip], abbr[title], article p > cite').forEach(el => Object.assign(el.style, {
+        transition: 'background-color .2s', backgroundClip: 'padding-box', borderRadius: '3px',
+        backgroundColor: on ? 'color-mix(in srgb, var(--clink) 15%, transparent)' : ''
+      }));
+    }
+    addEventListener('scroll', () => {
+      if (!timer) highlight(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => { timer = null; highlight(false); }, 500);
+    }, { passive: true });
+  })();
 
   function addFontSize(addPx){
     html = document.querySelector('html');
@@ -1079,13 +1102,13 @@ class SomeClass:
   }
 
   function toggleDarkMode(el){
-    var theme='light'
+    var mode='light'
     if (el.innerText == '☪'){
-      el.innerText = '☀'; theme='dark';
+      el.innerText = '☀'; mode='dark';
     } else {
       el.innerText = '☪';
     }
-    document.documentElement.setAttribute('data-theme', theme)
+    document.documentElement.setAttribute('data-mode', mode)
   }
 </script>
 
@@ -1114,7 +1137,7 @@ class SomeClass:
 </script>
 
 <!-- Code Highlighting -->
-<link id="hlcss" rel="stylesheet" href="">
+<link id="hlcss" rel="stylesheet" href="data:text/css,">
 <script id="hljs" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.0.0/build/highlight.min.js"></script>
 <script>
 document.querySelectorAll('pre code[class*="language"]').forEach(el => {
@@ -1124,4 +1147,5 @@ document.querySelectorAll('pre code[class*="language"]').forEach(el => {
 
 </script>
 
+</body>
 </html>
